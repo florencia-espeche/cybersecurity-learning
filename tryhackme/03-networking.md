@@ -730,3 +730,45 @@ user@TryHackMe$ tshark -r dns-query.pcapng -Nn
 | **2** | Servidor DNS → cliente | Respuesta | Devuelve `93.184.215.14`. |
 | **3** | Cliente → servidor DNS | Consulta | Pide el registro **AAAA** (IPv6) de `www.example.com`. |
 | **4** | Servidor DNS → cliente | Respuesta | Devuelve `2606:2800:21f:cb07:6820:80da:af6b:8b2c`. |
+
+## ¿Qué es WHOIS?
+Es un protocolo de consulta y respuesta basado en TCP (puerto **43**) utilizado para consultar bases de datos que almacenan información sobre los titulares registrados de un recurso de Internet, principalmente **nombres de dominio**, bloques de **direcciones IP** y **sistemas autónomos (ASN)**.
+
+### ¿Para qué se utiliza?
+* **Administración de redes y soporte técnico:** Identificar al responsable técnico o administrativo de un dominio o bloque de IP para resolver incidencias de conectividad o seguridad.
+* **Ciberseguridad e Inteligencia de Amenazas (OSINT):** Investigar infraestructura maliciosa, detectar campañas de *phishing*, analizar dominios recién registrados y correlacionar activos.
+* **Propiedad intelectual y legal:** Verificar la titularidad de un dominio en disputas de marcas registradas o reportes de abuso (*abuse*).
+* **Disponibilidad de dominios:** Comprobar si un nombre de dominio está libre o cuándo expira.
+
+### ¿Qué información devuelve una consulta?
+Dependiendo de la extensión del dominio (TLD) y de las políticas de privacidad vigentes, un registro WHOIS suele incluir:
+
+| Campo | Descripción |
+| :--- | :--- |
+| **Domain Name** | Nombre del dominio consultado. |
+| **Registrar** | Empresa registradora a través de la cual se adquirió el dominio (ej. GoDaddy, Namecheap, NIC Argentina). |
+| **Registrar WHOIS Server** | Servidor específico que contiene los datos detallados del dominio. |
+| **Creation Date** | Fecha en la que se registró el dominio por primera vez. |
+| **Updated Date** | Fecha de la última modificación en el registro. |
+| **Registry Expiry Date** | Fecha de vencimiento del registro actual. |
+| **Domain Status** | Códigos EPP que indican el estado del dominio (ej. `clientTransferProhibited`). |
+| **Name Servers (DNS)** | Servidores de nombres autoritativos asociados al dominio. |
+| **Registrant / Admin / Tech** | Datos de contacto del titular, administrador y contacto técnico (nombre, organización, país, correo). |
+
+### Impacto de la Privacidad (GDPR) y evolución hacia RDAP
+1. **Ocultamiento de datos (GDPR):** Desde la entrada en vigor del Reglamento General de Protección de Datos (GDPR) en 2018, la mayoría de los registradores ocultan por defecto los datos personales del titular (*REDACTED FOR PRIVACY*), mostrando únicamente el país/provincia, la organización (si aplica) y un formulario o correo anonimizado para reportes de abuso.
+2. **RDAP (Registration Data Access Protocol):** Es el sucesor moderno de WHOIS. A diferencia de WHOIS (que devuelve texto plano sin formato estándar), RDAP utiliza **HTTPS y JSON**, ofrece respuestas estructuradas, soporta internacionalización y permite control de acceso granular a los datos.
+
+### Uso básico en línea de comandos
+En sistemas Linux/macOS (o Windows con el cliente instalado), se ejecuta directamente desde la terminal:
+
+```bash
+# Consultar un dominio
+whois ejemplo.com
+
+# Consultar una dirección IP
+whois 8.8.8.8
+
+# Consultar un servidor WHOIS específico
+whois -h whois.nic.ar dominio.com.ar
+```
